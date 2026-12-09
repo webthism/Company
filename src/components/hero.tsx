@@ -45,17 +45,6 @@ export const Hero = ({ ready }: { ready: boolean }) => {
         style={{ scale, opacity, y }}
         className="relative z-10 flex-1 flex flex-col items-center justify-center max-w-6xl mx-auto px-5 sm:px-6 pt-28 pb-16 text-center"
       >
-        <motion.p
-          {...fadeIn(0)}
-          className="mb-8 inline-flex items-center gap-2.5 rounded-full border border-cream/15 bg-cream/5 px-4 py-2 text-xs sm:text-sm font-medium text-cream/80 backdrop-blur"
-        >
-          <span className="relative flex h-2 w-2">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-ember opacity-75" />
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-ember" />
-          </span>
-          Websites built only for restaurants &amp; cafés
-        </motion.p>
-
         <MaskReveal
           as="h1"
           play={ready}
