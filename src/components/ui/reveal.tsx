@@ -68,13 +68,3 @@ export function MaskReveal({
     </Tag>
   );
 }
-
-/** Small uppercase label that sits above section headings. */
-export function Eyebrow({ children }: { children: ReactNode }) {
-  return (
-    <p className="mb-5 inline-flex items-center gap-2 text-xs font-heading font-bold uppercase tracking-[0.25em] text-ember">
-      <span className="h-px w-8 bg-ember" />
-      {children}
-    </p>
-  );
-}

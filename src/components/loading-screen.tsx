@@ -32,7 +32,7 @@ export const LoadingScreen = ({ onComplete }: { onComplete: () => void }) => {
           key="loader"
           exit={{ opacity: 0 }}
           transition={{ duration: 0.15 }}
-          className="hidden md:flex fixed inset-0 z-[200] items-center justify-center bg-[#fdf6ec]"
+          className="hidden md:flex fixed inset-0 z-[200] items-center justify-center bg-white"
         >
           <motion.div
             animate={{
@@ -41,7 +41,7 @@ export const LoadingScreen = ({ onComplete }: { onComplete: () => void }) => {
             }}
             initial={{ scale: 0.8, opacity: 0 }}
             transition={{ duration: 0.5, ease: [0.76, 0, 0.24, 1] }}
-            className="relative w-[240px] h-[240px] rounded-full bg-white overflow-hidden shadow-[0_0_120px_rgba(232,121,46,0.35)]"
+            className="relative w-[240px] h-[240px] rounded-full bg-white overflow-hidden border border-ink/10"
           >
             <Image
               src="/loader.png"

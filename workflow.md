@@ -1,66 +1,57 @@
 # Webthism — Page Sections & Animation Workflow
 
-Dark & premium redesign. Sections as rendered in `src/app/page.tsx`, top to bottom.
+Coaching-institute site. White theme: reads like a well-printed admission prospectus. Navy ink, highlighter-yellow accents. Sections as rendered in `src/app/page.tsx`, top to bottom.
 
 ---
 
 ## Global
 
-- **Palette** (`globals.css` `@theme`): `ink #0e0a08` (page bg), `surface #1a1411` (cards), `cream #f5ece0` (text), `brand #c1272d` / `brand-bright #e23a40` (red), `ember #e8792e` (orange). Use as `bg-ink`, `text-cream/60`, etc.
-- **Film grain**: `body::after` fixed SVG-noise overlay, 6% opacity.
-- **Smooth scroll**: `smooth-scroll.tsx` runs Lenis (`anchors: true`, so every `#…` link glides). Skipped under `prefers-reduced-motion`. Add `data-lenis-prevent` to anything that must scroll natively (modal, booking iframe).
-- **Reveal helpers** (`ui/reveal.tsx`):
-  - `Reveal`: fade + lift on first scroll into view.
-  - `MaskReveal`: heading lines slide up from behind a mask, staggered. Pass `play` to drive it manually (the hero waits for the loader).
-  - `Eyebrow`: small orange label above headings.
-- **Curtain effect**: the Hero + Problem block (rounded bottom) scrolls away to reveal the sticky Calculator. The rest of the page (rounded top) then slides up over it. Both blocks use `overflow-clip` (not `hidden`) so the pinned sections inside still work.
-- **Reduced motion**: pinned and horizontal sections fall back to normal vertical stacks, and every word is fully visible.
+- **Palette** (`globals.css` `@theme`): page `white`, `surface #f3f5f9` (alternate sections, panels), `ink #0b1633` (text, primary buttons, the recommended plan card), `ink-soft #1d2b55` (button hover), `marker #ffd02f` (highlighter yellow). Yellow is a fill only (bands, buttons, bars, dots, underlines), never text on white. For a yellow accent on text, wrap it in `.marked` (highlighter swipe). On navy, yellow text is fine.
+- **Text contrast**: body copy is `text-ink/70` or darker; `/60` is the floor for small labels. Don't go lower on white.
+- **Type**: Archivo only (`font-sans` = `font-heading`), using its width axis: headings sit at 108% (base CSS), big numbers use `[font-stretch:75%–90%]`. Pacifico is the logo only.
+- **Style rules** (keep it from looking templated): no tracked uppercase labels above sections, no italic accent words in headings, no glow blobs, no gradient text, no glass blur. Radius 8–16px, 1px `ink/10` borders, soft navy shadows.
+- **Smooth scroll**: `smooth-scroll.tsx` runs Lenis (`anchors: true`). Add `data-lenis-prevent` to anything that must scroll natively.
+- **Motion helpers** (`ui/reveal.tsx`): `Reveal` (fade + lift once) and `MaskReveal` (hero headline only).
+- **3D**: `hero-scene.tsx` is the only WebGL (React Three Fiber, lazy, desktop + motion-OK only, pauses off-screen). Everything else is CSS 3D: the phone in the demo, the screenshot fan, and the results-wall flip-in.
+- **Reduced motion**: pinned and horizontal sections fall back to normal vertical stacks.
 
 ## 0. Loading Screen — `loading-screen.tsx`
-Desktop only. The avatar in a light circle on ink pops in, grows and fades at 1.0s, and unmounts at 1.5s. Then `isLoading` flips and the hero plays its entrance.
+Desktop only. Avatar on white pops in, grows and fades, unmounts at 1.5s, then the hero plays.
 
 ## 1. Nav — `sticky-bar.tsx`
-Dark glass once scrolled past 10px. Hides on scroll down and reappears on scroll up. Section links on desktop. A thin red scroll-progress line runs along the bottom edge.
+Solid white once scrolled. Hides on scroll down, returns on scroll up. Yellow scroll-progress line. CTA → `#enquiry`.
 
-## 2. Hero — `hero.tsx`
-- Eyebrow pill with a pulsing dot.
-- Headline lines mask-reveal in. Desktop keeps the letter-repel effect.
-- Subline, then CTAs (book a call, and "See what you're losing" → `#calculator`).
-- Ambient blobs, a cursor-follow glow and a faint grid behind.
-- On scroll out, the content scales to 0.9, fades and drifts down.
-- Infinite marquee of restaurant types along the bottom (CSS `animate-marquee`).
-- `ASSET:` slot for a hero food photo.
+## 2. Hero — `hero.tsx` + `hero-scene.tsx`
+"More admissions. Fewer unpaid fees. Less time on the phone." Text left, 3D navy mortarboard with yellow enamel trim right. Phones / reduced motion get the flat SVG cap. CTAs: "Send an enquiry" → `#enquiry`, "See how it works" → `#demo`.
 
-## 3. The 30% Problem — `problem.tsx` (`#problem`)
-Pinned for 260vh. "30%" counts up over the first 30% of the pin. The three pain lines then light up word by word (30–90%).
+## 3. The 11:47 PM Problem — `problem.tsx` (`#problem`)
+Pinned 260vh. Clock ticks 9:00 → 11:47 PM, then three lines light up word by word.
+`PainGrid`: "Sound familiar?" ledger of 7 problems, columns *What happens now* / *With Webthism* (stacked on mobile).
 
-## 4. Calculator — `calculator.tsx` (`#calculator`)
-Logic unchanged (slider plus spring count-up numbers). Dark glass card with an ember glow and glowing loss figures.
+## 4. WhatsApp demo — `whatsapp-demo.tsx` (`#demo`)
+A phone mock in CSS 3D that swings with scroll. A scripted 11:47 PM parent chat plays in, then "New lead" / "Fee reminder" / "Absence alert" notes float at different depths.
 
 ## 5. How It Works — `how-it-works.tsx` (`#how`)
-Merges the old Framework, Services and Process sections. Desktop: pinned for 400vh while four panels (Design / Convert / Grow / Launch) slide sideways via the `--hx` CSS var. Mobile: a vertical stack. Each panel has an `ASSET:` slot for a client screenshot.
+Pinned horizontal scroll, 400vh. Get found / Catch every enquiry / Collect fees on time / Keep parents in the loop, each with a small product mock.
 
 ## 6. Proof — `testimonials.tsx`
-WhatsApp screenshots drift at different speeds (parallax) and straighten as they scroll through. The video sits in a framed card.
+Client screenshots (framed generally, not as coaching clients) fan out in 3D and swing flat. Videos in framed cards. "Sample layout" results wall.
 
 ## 7. Pricing — `pricing.tsx` (`#pricing`)
-Three tiers showing their top 4 features, with "+ N more included" expanding the rest. A cursor spotlight on hover. Growth is lifted, with an ember border and glow. "Custom solutions" is a slim row.
+Starter Site / Admission Booster (flat navy card, yellow "Recommended" band, yellow button) / Smart Institute. "See all N inclusions" expands features + monthly list. Terms line, "Compare all three plans" table, add-ons list.
 
 ## 8. FAQ — `faq.tsx` (`#faq`)
-Top 4 questions in a two-column layout. The "+" rotates into an "×" and the answer slides open.
+9 questions, 4 shown, "Show all" for the rest.
 
-## 9. Checklist — `checklist.tsx`
-A slim "Free PDF" banner. The button opens the email-capture modal (posts to `/api/checklist-signup`).
+## 9. Enquiry — `enquiry.tsx` (`#enquiry`)
+Form: name, institute, WhatsApp number, city, students (optional), plan (optional), message (optional), plus a hidden honeypot. Posts to `/api/enquiry`, which validates and emails admin@webthism.com through Brevo transactional email (`BREVO_API_KEY`). If sending fails, the error offers the same details pre-filled on WhatsApp.
 
-## 10. Final CTA — `final-cta.tsx` (`#book`)
-Large mask-revealed headline, then the booking button (Google Calendar link) and the embedded calendar.
-
-## 11. Footer — `site-footer.tsx`
-Dark footer with an oversized faint "Webthism" wordmark bleeding off the bottom.
+## 10. Footer — `site-footer.tsx`
+White footer: brand blurb, links, contact, copyright.
 
 ---
 
-## Waiting on assets
-- **Stats strip**: add one once real numbers exist (restaurants served, ₹ saved).
-- **Client screenshots**: replace the gradient visuals at the `ASSET:` slots in `how-it-works.tsx`.
-- **Food photo**: hero `ASSET:` slot.
+## Waiting on assets / setup
+- **Brevo sender**: admin@webthism.com must be a verified sender in Brevo, or `/api/enquiry` fails (users then see the WhatsApp fallback).
+- **OG image**: `public/og-image.png` is still the restaurant version.
+- **Legal pages**: `privacy` and `terms` still describe restaurant packages and terms, and need student data, WhatsApp and the enquiry form added.

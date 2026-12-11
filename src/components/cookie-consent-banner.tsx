@@ -27,7 +27,7 @@ export const CookieConsentBanner = () => {
     <div
       className={cn(
         "fixed bottom-5 left-5 right-5 max-[600px]:bottom-3 max-[600px]:left-3 max-[600px]:right-3",
-        "mx-auto max-w-[620px] z-[9999] rounded-2xl bg-[#2a211c] text-white",
+        "mx-auto max-w-[620px] z-[9999] rounded-2xl bg-[#0b1633] text-white",
         "px-6 py-[22px] shadow-[0_20px_40px_rgba(0,0,0,0.25)]",
         "flex flex-wrap items-center gap-[18px] max-[600px]:flex-col max-[600px]:items-stretch",
         "transition-transform duration-[400ms] ease-in-out",
@@ -39,7 +39,7 @@ export const CookieConsentBanner = () => {
     >
       <div className="flex-1 min-w-[260px] text-sm leading-relaxed text-white/80">
         We use cookies to improve your experience and understand how visitors use our site. See our{" "}
-        <Link href="/privacy" className="text-[#e8792e] underline hover:text-[#e8792e]/80">
+        <Link href="/privacy" className="text-white underline hover:text-white/80">
           Privacy Policy
         </Link>{" "}
         for details.
@@ -48,14 +48,14 @@ export const CookieConsentBanner = () => {
         <button
           id="cb-necessary"
           onClick={() => choose("necessary")}
-          className="max-[600px]:flex-1 rounded-full border border-[#4a3b36] bg-transparent px-[18px] py-[11px] text-[13px] font-bold text-white whitespace-nowrap cursor-pointer"
+          className="max-[600px]:flex-1 rounded-full border border-white/25 bg-transparent px-[18px] py-[11px] text-[13px] font-bold text-white whitespace-nowrap cursor-pointer"
         >
           Necessary Only
         </button>
         <button
           id="cb-accept"
           onClick={() => choose("accepted")}
-          className="max-[600px]:flex-1 rounded-full bg-[#c1272d] px-[18px] py-[11px] text-[13px] font-bold text-white whitespace-nowrap cursor-pointer hover:bg-[#a81f24]"
+          className="max-[600px]:flex-1 rounded-full bg-white px-[18px] py-[11px] text-[13px] font-bold text-[#0b1633] whitespace-nowrap cursor-pointer hover:bg-[#f3f5f9]"
         >
           Accept All
         </button>

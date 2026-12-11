@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import Lenis from "lenis";
 import "lenis/dist/lenis.css";
 
-/** Inertia smooth-scrolling for the whole page. Anchor links (#book etc.) glide too. */
+/** Inertia smooth-scrolling for the whole page. Anchor links (#enquiry etc.) glide too. */
 export const SmoothScroll = () => {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;

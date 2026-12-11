@@ -10,7 +10,7 @@ export default function PrivacyPage() {
   return (
     <main className="min-h-screen bg-[#fdf6ec] py-20 px-5 sm:px-6">
       <div className="max-w-2xl mx-auto">
-        <Link href="/" className="font-logo text-2xl text-[#c1272d] mb-10 inline-block hover:opacity-80 transition-opacity">
+        <Link href="/" className="font-logo text-2xl text-[#1a2a5e] mb-10 inline-block hover:opacity-80 transition-opacity">
           Webthism
         </Link>
         <h1 className="font-heading text-3xl sm:text-4xl font-black tracking-tight text-[#2a211c] mb-2">
@@ -184,12 +184,12 @@ export default function PrivacyPage() {
               <strong className="text-[#2a211c]">Webthism</strong>
               <br />
               Email:{" "}
-              <a href="mailto:admin@webthism.com" className="text-[#c1272d] hover:underline">
+              <a href="mailto:admin@webthism.com" className="text-[#1a2a5e] hover:underline">
                 admin@webthism.com
               </a>
               <br />
               Marketing/newsletter queries:{" "}
-              <a href="mailto:contact@webthism.com" className="text-[#c1272d] hover:underline">
+              <a href="mailto:contact@webthism.com" className="text-[#1a2a5e] hover:underline">
                 contact@webthism.com
               </a>
               <br />

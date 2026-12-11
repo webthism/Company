@@ -1,96 +1,101 @@
 "use client";
 
-import { useRef } from "react";
+import dynamic from "next/dynamic";
+import { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { button, cn } from "@/lib/utils";
-import { TextRepel } from "@/components/ui/text-repel";
 import { EASE, MaskReveal } from "@/components/ui/reveal";
 
-const MARQUEE = ["Cafés", "Cloud Kitchens", "Bakeries", "Fine Dining", "QSRs", "Bars & Lounges", "Food Trucks", "Dessert Shops"];
+// WebGL is desktop-only: loaded on demand so phones never download three.js.
+const HeroScene = dynamic(() => import("@/components/hero-scene"), { ssr: false });
+
+/** Flat cap for phones and reduced-motion users. */
+const CapFallback = ({ className }: { className?: string }) => (
+  <svg viewBox="0 0 200 160" className={className} aria-hidden>
+    <path d="M58 72v34c0 14 19 24 42 24s42-10 42-24V72" fill="#1d2b55" />
+    <path d="M100 30 190 66 100 102 10 66Z" fill="#0b1633" />
+    <path d="M100 66 168 76v38" stroke="#ffd02f" strokeWidth="3" fill="none" />
+    <path d="M161 114h14l-3 20h-8Z" fill="#ffd02f" />
+    <circle cx="100" cy="66" r="5" fill="#ffd02f" />
+  </svg>
+);
 
 export const Hero = ({ ready }: { ready: boolean }) => {
   const ref = useRef<HTMLElement>(null);
+  const [webgl, setWebgl] = useState(false);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const scale = useTransform(scrollYProgress, [0, 1], [1, 0.9]);
   const opacity = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
-  const y = useTransform(scrollYProgress, [0, 1], [0, 120]);
+  const y = useTransform(scrollYProgress, [0, 1], [0, 80]);
+
+  useEffect(() => {
+    const desktop = window.matchMedia("(min-width: 768px)").matches;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    setWebgl(desktop && !reduced);
+  }, []);
 
   const fadeIn = (delay: number) => ({
-    initial: { opacity: 0, y: 20 },
+    initial: { opacity: 0, y: 16 },
     animate: ready ? { opacity: 1, y: 0 } : undefined,
-    transition: { duration: 0.9, delay, ease: EASE },
+    transition: { duration: 0.8, delay, ease: EASE },
   });
 
   return (
-    <section
-      ref={ref}
-      onPointerMove={(e) => {
-        const r = e.currentTarget.getBoundingClientRect();
-        e.currentTarget.style.setProperty("--gx", `${e.clientX - r.left}px`);
-        e.currentTarget.style.setProperty("--gy", `${e.clientY - r.top}px`);
-      }}
-      className="relative min-h-[100svh] flex flex-col overflow-hidden bg-ink [--gx:50%] [--gy:40%]"
-    >
-      {/* ASSET: hero food photo — drop an <Image fill className="object-cover opacity-30" /> here when ready */}
-      <div aria-hidden className="pointer-events-none absolute inset-0">
-        <div className="absolute -top-40 -left-40 h-[36rem] w-[36rem] rounded-full bg-ember/20 blur-[140px]" />
-        <div className="absolute -bottom-40 -right-20 h-[32rem] w-[32rem] rounded-full bg-brand/25 blur-[140px]" />
-        {/* Cursor-follow glow */}
-        <div className="absolute inset-0 bg-[radial-gradient(600px_circle_at_var(--gx)_var(--gy),rgba(232,121,46,0.14),transparent_45%)]" />
-        {/* Faint grid for depth */}
-        <div className="absolute inset-0 opacity-[0.07] [background-image:linear-gradient(to_right,#f5ece0_1px,transparent_1px),linear-gradient(to_bottom,#f5ece0_1px,transparent_1px)] [background-size:72px_72px] [mask-image:radial-gradient(ellipse_at_center,black_20%,transparent_70%)]" />
-      </div>
-
+    <section ref={ref} className="relative min-h-[100svh] flex flex-col bg-white border-b border-ink/10">
       <motion.div
-        style={{ scale, opacity, y }}
-        className="relative z-10 flex-1 flex flex-col items-center justify-center max-w-6xl mx-auto px-5 sm:px-6 pt-28 pb-16 text-center"
+        style={{ opacity, y }}
+        className="relative flex-1 w-full max-w-7xl mx-auto px-5 sm:px-8 pt-28 pb-16 md:pb-20 grid md:grid-cols-[1.25fr_1fr] items-center gap-8"
       >
-        <MaskReveal
-          as="h1"
-          play={ready}
-          delay={0.15}
-          className="font-heading font-black tracking-[-0.04em] leading-[0.95] text-cream text-[2.6rem] sm:text-6xl md:text-7xl lg:text-[6.5rem]"
-          lines={[
-            "We Build Websites",
-            <>
-              That Turn{" "}
-              <TextRepel text="Hungry Googlers" className="font-serif italic font-normal text-ember" />
-            </>,
-            <TextRepel key="l3" text="Into Paying Customers" className="font-serif italic font-normal text-brand-bright" />,
-          ]}
-        />
+        <div>
+          <CapFallback className="md:hidden w-20 mb-8" />
 
-        <motion.p {...fadeIn(0.6)} className="mt-8 max-w-xl text-base sm:text-lg text-cream/60 leading-relaxed">
-          Online menus, WhatsApp ordering and table bookings — so every order is yours, not Zomato&apos;s.
-        </motion.p>
+          <MaskReveal
+            as="h1"
+            play={ready}
+            delay={0.1}
+            className="font-heading font-extrabold tracking-[-0.03em] leading-[0.98] text-ink text-[2.6rem] sm:text-6xl lg:text-7xl xl:text-[5.25rem]"
+            lines={["More admissions.", "Fewer unpaid fees.", "Less time on the phone."]}
+          />
 
-        <motion.div {...fadeIn(0.75)} className="mt-10 flex w-full flex-col sm:w-auto sm:flex-row items-center gap-3 sm:gap-4">
-          <a
-            href="#book"
-            className={cn(button, "w-full sm:w-auto h-14 md:h-16 px-8 md:px-10 rounded-full font-heading font-black text-sm sm:text-base bg-brand text-white hover:bg-brand-bright transition-all hover:scale-[1.04] active:scale-[0.97] shadow-[0_0_60px_rgba(193,39,45,0.45)]")}
-          >
-            Book a Free 20-Min Strategy Call
-          </a>
-          <a
-            href="#calculator"
-            className="group inline-flex h-14 md:h-16 w-full sm:w-auto items-center justify-center gap-2 rounded-full border border-cream/15 px-8 text-sm sm:text-base font-heading font-bold text-cream/80 transition-colors hover:border-cream/40 hover:text-cream"
-          >
-            See what you&apos;re losing
-            <span className="transition-transform group-hover:translate-y-0.5">↓</span>
-          </a>
-        </motion.div>
-      </motion.div>
+          <motion.p {...fadeIn(0.55)} className="mt-8 max-w-[34rem] text-lg text-ink/75 leading-relaxed">
+            We build your institute&apos;s website, answer admission enquiries on WhatsApp day and night, and send fee
+            reminders to parents for you. You get back to teaching.
+          </motion.p>
 
-      {/* Marquee strip */}
-      <motion.div {...fadeIn(1)} className="relative z-10 border-y border-cream/10 py-5 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
-        <div className="flex w-max animate-marquee" aria-hidden>
-          {[...MARQUEE, ...MARQUEE].map((item, i) => (
-            <span key={i} className="flex items-center gap-8 pr-8 font-heading text-lg md:text-2xl font-bold text-cream/30 whitespace-nowrap">
-              {item}
-              <span className="text-brand-bright">✦</span>
-            </span>
-          ))}
+          <motion.div {...fadeIn(0.7)} className="mt-10 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-8">
+            <a
+              href="#enquiry"
+              className={cn(button, "h-14 px-8 rounded-lg font-heading font-bold text-base bg-ink text-white hover:bg-ink-soft transition-colors")}
+            >
+              Send an enquiry
+            </a>
+            <a
+              href="#demo"
+              className="self-start sm:self-auto font-heading font-semibold text-ink underline decoration-marker decoration-[5px] underline-offset-[5px] hover:decoration-ink transition-colors"
+            >
+              See how it works
+            </a>
+          </motion.div>
+
+          <motion.p {...fadeIn(0.85)} className="mt-14 max-w-md border-t border-ink/10 pt-5 text-sm text-ink/65 leading-relaxed">
+            For JEE and NEET coaching, board-class tuition, foundation batches, and spoken English and computer institutes.
+          </motion.p>
         </div>
+
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={ready ? { opacity: 1 } : undefined}
+          transition={{ duration: 1.2, delay: 0.3, ease: EASE }}
+          className="relative hidden md:block h-[34rem] lg:h-[40rem]"
+          aria-hidden
+        >
+          {webgl ? (
+            <HeroScene />
+          ) : (
+            <div className="absolute inset-0 flex items-center justify-center">
+              <CapFallback className="w-4/5" />
+            </div>
+          )}
+        </motion.div>
       </motion.div>
     </section>
   );

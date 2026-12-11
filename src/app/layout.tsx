@@ -1,17 +1,13 @@
 import type { Metadata } from "next";
-import { Manrope, Inter, Pacifico } from "next/font/google";
+import { Archivo, Pacifico } from "next/font/google";
 import "./globals.css";
 import { AnalyticsScripts } from "@/components/analytics-scripts";
 import { CookieConsentBanner } from "@/components/cookie-consent-banner";
 
-const manrope = Manrope({
-  variable: "--font-heading",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const inter = Inter({
+// One family for everything; width axis gives headings and numbers their own voice.
+const archivo = Archivo({
   variable: "--font-sans",
+  axes: ["wdth"],
   subsets: ["latin"],
   display: "swap",
 });
@@ -24,13 +20,13 @@ const pacifico = Pacifico({
 });
 
 export const metadata: Metadata = {
-  title: "Webthism — Websites That Turn Hungry Googlers Into Paying Customers",
-  description: "We design fast, mobile-first websites for restaurants, cafés, and food brands — with online menus, table bookings, and direct ordering that saves you from paying 25-30% commissions to aggregators.",
-  keywords: ["restaurant website design", "cafe website India", "restaurant online menu", "whatsapp ordering website", "restaurant local seo", "food business website design"],
+  title: "Webthism — Websites & WhatsApp Automation for Coaching Institutes",
+  description: "More admissions, fewer unpaid fees, less time on the phone. Webthism builds your coaching institute's website, answers admission enquiries on WhatsApp 24x7 and sends fee reminders to parents for you.",
+  keywords: ["coaching institute website", "coaching centre website design", "tuition centre website India", "whatsapp automation for coaching", "fee reminder whatsapp", "coaching institute admissions", "parent portal for coaching"],
   authors: [{ name: "Webthism Team" }],
   openGraph: {
-    title: "Webthism — Websites Built Exclusively for Restaurants & Cafés",
-    description: "Fast, mobile-first restaurant websites with online menus, WhatsApp ordering, and table bookings — built to save you from 25-30% aggregator commissions.",
+    title: "Webthism — Websites & WhatsApp Automation for Coaching Institutes",
+    description: "Your institute's website, a 24x7 WhatsApp admission assistant and automatic fee reminders to parents — so you can focus on teaching.",
     url: "https://webthism.com",
     siteName: "Webthism",
     images: [
@@ -38,18 +34,18 @@ export const metadata: Metadata = {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Webthism — Websites for Restaurants & Cafés",
+        alt: "Webthism — Websites for Coaching Institutes",
       },
     ],
-    locale: "en_US",
+    locale: "en_IN",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Webthism — Websites for Restaurants & Cafés",
-    description: "We build websites exclusively for restaurants, cafés, and food businesses in India — online menus, WhatsApp ordering, table bookings.",
+    title: "Webthism — Websites for Coaching Institutes",
+    description: "Website + 24x7 WhatsApp admission assistant + automatic fee reminders for coaching institutes in India.",
     images: ["/og-image.png"],
-    creator: "@webthism", // Replace with your actual handle if different
+    creator: "@webthism",
   },
   metadataBase: new URL("https://webthism.com"),
   alternates: {
@@ -72,7 +68,7 @@ export const viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
-  themeColor: "#0e0a08",
+  themeColor: "#ffffff",
 };
 
 export default function RootLayout({
@@ -83,7 +79,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${manrope.variable} ${inter.variable} ${pacifico.variable}`}
+      className={`${archivo.variable} ${pacifico.variable}`}
       suppressHydrationWarning
     >
       <head>
