@@ -38,10 +38,10 @@ export const Problem = () => {
   return (
     <section id="problem" ref={ref} className={cn("relative bg-white", !reduced && "h-[260vh]")}>
       <div className={cn("flex items-center px-5 sm:px-8", reduced ? "py-24" : "sticky top-0 h-[100svh]")}>
-        <div className="max-w-7xl mx-auto w-full grid md:grid-cols-[1fr_1.2fr] gap-10 md:gap-16 items-center">
+        <div className="max-w-7xl mx-auto w-full grid lg:grid-cols-[1fr_1.2fr] gap-8 md:gap-10 lg:gap-16 items-center">
           <div>
-            <p className="flex items-baseline gap-3 font-heading font-bold leading-none text-ink [font-stretch:75%]">
-              <motion.span className="text-[7rem] sm:text-[10rem] md:text-[12rem] tracking-[-0.03em] tabular-nums">
+            <p className="flex flex-wrap items-baseline gap-x-3 font-heading font-bold leading-none text-ink [font-stretch:75%]">
+              <motion.span className="text-[5.5rem] min-[380px]:text-[7rem] sm:text-[9rem] lg:text-[9.5rem] xl:text-[11.5rem] tracking-[-0.03em] tabular-nums">
                 {reduced ? formatClock(END_MIN) : clockText}
               </motion.span>
               <span className="marked text-3xl sm:text-5xl">PM</span>
@@ -107,7 +107,7 @@ const PAINS = [
 export const PainGrid = () => (
   <section className="relative bg-white px-5 sm:px-8 pb-24 md:pb-36">
     <div className="max-w-7xl mx-auto">
-      <div className="grid md:grid-cols-[1fr_1.2fr] gap-6 md:gap-16 items-end mb-12 md:mb-16">
+      <div className="grid lg:grid-cols-[1fr_1.2fr] gap-6 lg:gap-16 items-end mb-12 md:mb-16">
         <h2 className="font-heading text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-[-0.03em] leading-[1.02] text-ink">
           Sound familiar?
         </h2>
@@ -117,8 +117,8 @@ export const PainGrid = () => (
       </div>
 
       {/* Column headings (desktop) */}
-      <div className="hidden md:grid grid-cols-[14rem_1fr_1fr] gap-10 border-b-2 border-ink pb-3 text-sm font-semibold text-ink/70">
-        <span />
+      <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-[14rem_1fr_1fr] gap-8 lg:gap-10 border-b-2 border-ink pb-3 text-sm font-semibold text-ink/70">
+        <span className="hidden lg:block" />
         <span>What happens now</span>
         <span><span className="marked text-ink">With Webthism</span></span>
       </div>
@@ -129,9 +129,9 @@ export const PainGrid = () => (
             key={p.tag}
             y={12}
             delay={i * 0.04}
-            className="grid md:grid-cols-[14rem_1fr_1fr] gap-2 md:gap-10 border-b border-ink/10 py-6 md:py-7"
+            className="grid md:grid-cols-2 lg:grid-cols-[14rem_1fr_1fr] gap-x-8 lg:gap-x-10 gap-y-2 border-b border-ink/10 py-6 md:py-7"
           >
-            <h3 className="font-heading text-lg font-bold text-ink">{p.tag}</h3>
+            <h3 className="md:col-span-2 lg:col-span-1 font-heading text-lg font-bold text-ink">{p.tag}</h3>
             <p className="text-ink/70 leading-relaxed">{p.now}</p>
             <p className="text-ink leading-relaxed">
               <span className="md:hidden font-semibold"><span className="marked">With Webthism:</span> </span>

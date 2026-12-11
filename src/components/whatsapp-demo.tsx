@@ -26,7 +26,7 @@ const FLOATERS = [
     title: "New lead",
     body: "Aarav Mehta · Class 10 · Evening batch",
     note: "Saved to Google Sheet",
-    className: "-left-6 lg:-left-24 top-16",
+    className: "-left-6 md:-left-24 top-16",
     z: 90,
     delay: 4.2,
   },
@@ -34,7 +34,7 @@ const FLOATERS = [
     title: "Fee reminder sent",
     body: "Riya's fee of ₹3,500 is due on 5 Jan.",
     note: "3 days before due date",
-    className: "-right-4 lg:-right-20 top-1/2",
+    className: "-right-4 md:-right-20 top-1/2",
     z: 60,
     delay: 4.8,
   },
@@ -42,7 +42,7 @@ const FLOATERS = [
     title: "Absence alert",
     body: "Kabir was absent today. Parent informed.",
     note: "Sent same day",
-    className: "-left-2 lg:-left-16 bottom-10",
+    className: "-left-2 md:-left-16 bottom-10",
     z: 120,
     delay: 5.4,
   },
@@ -103,12 +103,12 @@ export const WhatsAppDemo = () => {
 
   return (
     <section id="demo" ref={ref} className="relative w-full bg-surface py-24 md:py-36 px-5 sm:px-8 overflow-hidden">
-      <div className="relative max-w-7xl mx-auto grid md:grid-cols-2 gap-16 md:gap-10 items-center">
+      <div className="relative max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 lg:gap-10 items-center">
         <div>
           <h2 className="font-heading text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-[-0.03em] leading-[1.02] text-ink">
             It&apos;s 11:47 PM. Your institute just replied.
           </h2>
-          <p className="mt-6 max-w-md text-lg text-ink/70 leading-relaxed">
+          <p className="mt-6 max-w-xl text-lg text-ink/70 leading-relaxed">
             Your WhatsApp admission assistant works while you sleep. Parents get answers in seconds, and you wake up to
             leads that are ready to call.
           </p>

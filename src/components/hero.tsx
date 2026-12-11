@@ -26,7 +26,7 @@ export const Hero = ({ ready }: { ready: boolean }) => {
   const opacity = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
   const y = useTransform(scrollYProgress, [0, 1], [0, 80]);
 
-  const webgl = useMedia("(min-width: 768px) and (prefers-reduced-motion: no-preference)");
+  const webgl = useMedia("(min-width: 1024px) and (prefers-reduced-motion: no-preference)");
 
   const fadeIn = (delay: number) => ({
     initial: { opacity: 0, y: 16 },
@@ -38,16 +38,16 @@ export const Hero = ({ ready }: { ready: boolean }) => {
     <section ref={ref} className="relative min-h-[100svh] flex flex-col bg-white border-b border-ink/10">
       <motion.div
         style={{ opacity, y }}
-        className="relative flex-1 w-full max-w-7xl mx-auto px-5 sm:px-8 pt-28 pb-16 md:pb-20 grid md:grid-cols-[1.25fr_1fr] items-center gap-8"
+        className="relative flex-1 w-full max-w-7xl mx-auto px-5 sm:px-8 pt-28 pb-16 md:pb-20 grid lg:grid-cols-[1.25fr_1fr] items-center gap-8"
       >
         <div>
-          <CapFallback className="md:hidden w-20 mb-8" />
+          <CapFallback className="lg:hidden w-20 md:w-28 mb-8" />
 
           <MaskReveal
             as="h1"
             play={ready}
             delay={0.1}
-            className="font-heading font-extrabold tracking-[-0.03em] leading-[0.98] text-ink text-[2.6rem] sm:text-6xl lg:text-7xl xl:text-[5.25rem]"
+            className="font-heading font-extrabold tracking-[-0.03em] leading-[0.98] text-ink text-[2.35rem] min-[380px]:text-[2.6rem] sm:text-6xl md:text-7xl lg:text-[4.25rem] xl:text-[5.25rem]"
             lines={["More admissions.", "Fewer unpaid fees.", "Less time on the phone."]}
           />
 
@@ -80,7 +80,7 @@ export const Hero = ({ ready }: { ready: boolean }) => {
           initial={{ opacity: 0 }}
           animate={ready ? { opacity: 1 } : undefined}
           transition={{ duration: 1.2, delay: 0.3, ease: EASE }}
-          className="relative hidden md:block h-[34rem] lg:h-[40rem]"
+          className="relative hidden lg:block h-[34rem] xl:h-[40rem]"
           aria-hidden
         >
           {webgl ? (

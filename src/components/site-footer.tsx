@@ -3,10 +3,10 @@ import Link from "next/link";
 export const SiteFooter = () => {
   return (
     <footer className="relative w-full overflow-hidden bg-white border-t border-ink/10 pt-16 md:pt-20 px-5 sm:px-8">
-      <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between gap-12 md:gap-20">
+      <div className="max-w-7xl mx-auto flex flex-col lg:flex-row justify-between gap-12">
         
         {/* Brand & Tagline */}
-        <div className="flex flex-col max-w-sm">
+        <div className="flex flex-col max-w-sm lg:max-w-xs">
           <Link href="/" className="font-logo text-3xl text-ink mb-4 hover:opacity-80 transition-opacity">
             Webthism
           </Link>
@@ -33,7 +33,7 @@ export const SiteFooter = () => {
         </div>
 
         {/* Links Grid */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-8 md:gap-16">
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-8 lg:gap-12">
           
           <div className="flex flex-col">
             <h4 className="font-heading text-sm font-bold text-ink mb-5">Navigation</h4>

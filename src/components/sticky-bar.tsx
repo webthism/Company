@@ -39,7 +39,7 @@ export const StickyBar = () => {
           Webthism
         </Link>
 
-        <ul className="hidden md:flex items-center gap-8">
+        <ul className="hidden lg:flex items-center gap-8">
           {LINKS.map((link) => (
             <li key={link.href}>
               <a href={link.href} className="text-[15px] font-medium text-ink/70 hover:text-ink transition-colors">

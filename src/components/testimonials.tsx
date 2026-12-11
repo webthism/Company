@@ -56,12 +56,12 @@ export const TestimonialSection = () => {
           ))}
         </div>
 
-        <div className="flex flex-col sm:flex-row justify-center items-center gap-8 md:gap-10 mb-28 md:mb-40">
+        <div className="flex flex-col md:flex-row justify-center items-center gap-8 md:gap-10 mb-28 md:mb-40">
           {VIDEOS.map((src, i) => (
             <Reveal key={src} delay={i * 0.15}>
               <div className="rounded-2xl border border-ink/10 bg-white p-2 shadow-[0_24px_50px_rgba(11,22,51,0.1)]">
-                <div className="overflow-hidden rounded-xl bg-black flex justify-center items-center h-[60vh]">
-                  <video src={src} controls className="h-full w-auto object-contain" preload="metadata" />
+                <div className="overflow-hidden rounded-xl bg-black flex justify-center items-center h-[60vh] max-h-[34rem] max-w-full">
+                  <video src={src} controls className="h-full w-auto max-w-full object-contain" preload="metadata" />
                 </div>
               </div>
             </Reveal>
@@ -69,12 +69,12 @@ export const TestimonialSection = () => {
         </div>
 
         {/* Results wall preview */}
-        <div className="grid md:grid-cols-[1fr_1.4fr] gap-10 md:gap-16 items-center">
+        <div className="grid lg:grid-cols-[1fr_1.4fr] gap-10 lg:gap-16 items-center">
           <div>
             <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-[-0.03em] leading-[1.05] text-ink">
               Your toppers deserve more than a pamphlet.
             </h2>
-            <p className="mt-5 text-lg text-ink/70 leading-relaxed">
+            <p className="mt-5 max-w-xl text-lg text-ink/70 leading-relaxed">
               Every institute we build gets a results page: photos, scores and ranks that stay online year after year.
               Parents check it before they call.
             </p>
@@ -90,7 +90,7 @@ export const TestimonialSection = () => {
                   whileInView={{ opacity: 1, rotateX: 0, y: 0 }}
                   viewport={{ once: true, amount: 0.3 }}
                   transition={{ duration: 0.9, delay: i * 0.12, ease: [0.22, 1, 0.36, 1] }}
-                  className="origin-bottom rounded-xl border border-ink/10 bg-white p-5 text-center shadow-[0_12px_30px_rgba(11,22,51,0.08)]"
+                  className="origin-bottom rounded-xl border border-ink/10 bg-white p-4 sm:p-5 text-center shadow-[0_12px_30px_rgba(11,22,51,0.08)]"
                 >
                   <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-ink font-heading font-bold text-white">
                     {t.initials}

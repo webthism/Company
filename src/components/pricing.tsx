@@ -224,17 +224,17 @@ export const Pricing = () => {
   return (
     <section id="pricing" className="relative w-full bg-white py-24 md:py-32 px-5 sm:px-8">
       <div className="max-w-7xl mx-auto">
-        <div className="mb-14 md:mb-16 grid md:grid-cols-[1fr_1fr] gap-6 items-end">
+        <div className="mb-14 md:mb-16 grid lg:grid-cols-2 gap-6 items-end">
           <h2 className="font-heading text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-[-0.03em] leading-[1.02] text-ink">
             Three plans. Fixed prices.
           </h2>
-          <p className="text-lg text-ink/70 max-w-lg md:justify-self-end">
+          <p className="text-lg text-ink/70 max-w-lg lg:justify-self-end">
             No hidden charges and no GST added. The domain is registered in your institute&apos;s name, and your content
             stays yours.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 items-stretch max-w-xl lg:max-w-none mx-auto">
           {TIERS.map((tier, i) => (
             <Reveal key={tier.name} delay={i * 0.08} y={20}>
               <TierCard tier={tier} />

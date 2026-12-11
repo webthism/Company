@@ -107,8 +107,8 @@ const PANELS = [
   },
 ];
 
-// Desktop track = 8vw pad + 4 × 60vw panels + 3 × 4vw gaps + 8vw pad = 268vw → shift 168vw.
-const TRACK_SHIFT = "-168vw";
+// Desktop track = 8vw pad + 4 × 68vw panels + 3 × 4vw gaps + 8vw pad = 300vw → shift 200vw.
+const TRACK_SHIFT = "-200vw";
 
 export const HowItWorks = () => {
   const ref = useRef<HTMLElement>(null);
@@ -117,19 +117,19 @@ export const HowItWorks = () => {
   const x = useTransform(scrollYProgress, [0.05, 0.95], ["0vw", TRACK_SHIFT]);
 
   return (
-    <section id="how" ref={ref} className={cn("relative bg-white", !reduced && "md:h-[400vh]")}>
+    <section id="how" ref={ref} className={cn("relative bg-white", !reduced && "lg:h-[400vh]")}>
       <div
         className={cn(
           "py-24 md:py-28",
-          !reduced && "md:sticky md:top-0 md:h-screen md:py-0 md:flex md:flex-col md:justify-center md:overflow-hidden"
+          !reduced && "lg:sticky lg:top-0 lg:h-screen lg:py-0 lg:flex lg:flex-col lg:justify-center lg:overflow-hidden"
         )}
       >
-        <div className="px-5 sm:px-8 md:px-[8vw] mb-10 md:mb-12 flex items-end justify-between gap-6">
+        <div className="px-5 sm:px-8 lg:px-[8vw] mb-10 lg:mb-12 flex items-end justify-between gap-6">
           <h2 className="font-heading text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-[-0.03em] leading-[1.02] text-ink">
             One system. Four headaches gone.
           </h2>
           {!reduced && (
-            <div className="hidden md:block h-0.5 w-40 shrink-0 bg-ink/10 mb-4">
+            <div className="hidden lg:block h-0.5 w-40 shrink-0 bg-ink/10 mb-4">
               <motion.div style={{ scaleX: scrollYProgress }} className="h-full origin-left bg-ink" />
             </div>
           )}
@@ -138,19 +138,19 @@ export const HowItWorks = () => {
         <motion.div
           style={{ "--hx": x } as MotionStyle}
           className={cn(
-            "flex flex-col gap-5 px-5 sm:px-8 md:flex-row md:w-max md:gap-[4vw] md:px-[8vw]",
-            !reduced && "md:translate-x-(--hx)"
+            "flex flex-col gap-5 px-5 sm:px-8 lg:flex-row lg:w-max lg:gap-[4vw] lg:px-[8vw]",
+            !reduced && "lg:translate-x-(--hx)"
           )}
         >
           {PANELS.map((panel) => (
             <article
               key={panel.tag}
-              className="relative md:w-[60vw] md:h-[56vh] shrink-0 grid md:grid-cols-2 gap-8 rounded-2xl border border-ink/10 bg-surface p-7 sm:p-10 md:p-12"
+              className="relative lg:w-[68vw] lg:h-[60vh] shrink-0 grid md:grid-cols-2 gap-8 rounded-2xl border border-ink/10 bg-surface p-7 sm:p-10 xl:p-12"
             >
               <div className="flex flex-col justify-between gap-6">
                 <p className="font-heading font-semibold text-ink"><span className="marked">{panel.tag}</span></p>
                 <div>
-                  <h3 className="font-heading text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-[-0.03em] leading-[1.05] text-ink mb-4">
+                  <h3 className="font-heading text-3xl md:text-4xl xl:text-5xl font-extrabold tracking-[-0.03em] leading-[1.05] text-ink mb-4">
                     {panel.title}
                   </h3>
                   <p className="text-ink/70 text-lg leading-relaxed max-w-md">{panel.description}</p>

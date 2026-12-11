@@ -58,12 +58,12 @@ export const Enquiry = () => {
 
   return (
     <section id="enquiry" className="relative w-full bg-white py-24 md:py-32 px-5 sm:px-8 border-t border-ink/10">
-      <div className="max-w-7xl mx-auto grid md:grid-cols-[1fr_1.3fr] gap-12 md:gap-20">
+      <div className="max-w-7xl mx-auto grid lg:grid-cols-[1fr_1.3fr] gap-12 lg:gap-20">
         <div>
           <h2 className="font-heading text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-[-0.03em] leading-[1.02] text-ink">
             Tell us about your institute.
           </h2>
-          <p className="mt-6 max-w-md text-lg text-ink/70 leading-relaxed">
+          <p className="mt-6 max-w-xl text-lg text-ink/70 leading-relaxed">
             Fill this in and we&apos;ll message you on WhatsApp with what we&apos;d set up for your institute and the exact
             price.
           </p>

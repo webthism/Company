@@ -58,7 +58,7 @@ export const Faq = () => {
 
   return (
     <section id="faq" className="relative w-full bg-surface py-24 md:py-32 px-5 sm:px-8">
-      <div className="max-w-7xl mx-auto grid md:grid-cols-[1fr_1.6fr] gap-12 md:gap-16">
+      <div className="max-w-7xl mx-auto grid lg:grid-cols-[1fr_1.6fr] gap-10 lg:gap-16">
         <h2 className="font-heading text-4xl sm:text-5xl font-extrabold tracking-[-0.03em] leading-[1.02] text-ink">
           Questions owners ask before signing up.
         </h2>

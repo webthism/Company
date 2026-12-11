@@ -10,6 +10,7 @@ Coaching-institute site. White theme: reads like a well-printed admission prospe
 - **Text contrast**: body copy is `text-ink/70` or darker; `/60` is the floor for small labels. Don't go lower on white.
 - **Type**: Archivo only (`font-sans` = `font-heading`), using its width axis: headings sit at 108% (base CSS), big numbers use `[font-stretch:75%–90%]`. Pacifico is the logo only.
 - **Style rules** (keep it from looking templated): no tracked uppercase labels above sections, no italic accent words in headings, no glow blobs, no gradient text, no glass blur. Radius 8–16px, 1px `ink/10` borders, soft navy shadows.
+- **Breakpoints**: phone < 768, tablet 768–1023, desktop ≥ 1024 (`lg`). Side-by-side section layouts, the nav links, the pinned sideways "How it works" scroll and the WebGL hero all start at `lg`. Tablets get single-column sections (2-column only where columns stay ≥ ~300px: the ledger, How-it-works cards, add-ons). Check big type against its column width before moving a layout to `md`.
 - **Smooth scroll**: `smooth-scroll.tsx` runs Lenis (`anchors: true`). Add `data-lenis-prevent` to anything that must scroll natively.
 - **Motion helpers** (`ui/reveal.tsx`): `Reveal` (fade + lift once) and `MaskReveal` (hero headline only).
 - **3D**: `hero-scene.tsx` is the only WebGL (React Three Fiber, lazy, desktop + motion-OK only, pauses off-screen). Everything else is CSS 3D: the phone in the demo, the screenshot fan, and the results-wall flip-in.
