@@ -3,20 +3,15 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
+import { useMedia } from "@/lib/utils";
 
 export const LoadingScreen = ({ onComplete }: { onComplete: () => void }) => {
   const [visible, setVisible] = useState(true);
   const [growing, setGrowing] = useState(false);
+  // Loading screen is desktop-only — mobile and reduced motion skip straight to the hero.
+  const skip = useMedia("(max-width: 767px), (prefers-reduced-motion: reduce)");
 
   useEffect(() => {
-    // Loading screen is desktop-only — mobile skips straight to the hero.
-    const isMobile = window.matchMedia("(max-width: 767px)").matches;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (isMobile || reduced) {
-      setVisible(false);
-      return;
-    }
-
     const growTimer = setTimeout(() => setGrowing(true), 1000);
     const hideTimer = setTimeout(() => setVisible(false), 1500);
     return () => {
@@ -27,7 +22,7 @@ export const LoadingScreen = ({ onComplete }: { onComplete: () => void }) => {
 
   return (
     <AnimatePresence onExitComplete={onComplete}>
-      {visible && (
+      {visible && !skip && (
         <motion.div
           key="loader"
           exit={{ opacity: 0 }}

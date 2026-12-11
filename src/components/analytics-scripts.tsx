@@ -1,18 +1,19 @@
 "use client";
 
 import Script from "next/script";
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import { COOKIE_CONSENT_EVENT, getStoredConsent } from "@/lib/cookie-consent";
 
 export const AnalyticsScripts = () => {
-  const [consented, setConsented] = useState(false);
-
-  useEffect(() => {
-    if (getStoredConsent() === "accepted") setConsented(true);
-    const onAccept = () => setConsented(true);
-    window.addEventListener(COOKIE_CONSENT_EVENT, onAccept);
-    return () => window.removeEventListener(COOKIE_CONSENT_EVENT, onAccept);
-  }, []);
+  // Re-reads storage whenever the banner announces consent.
+  const consented = useSyncExternalStore(
+    (onAccept) => {
+      window.addEventListener(COOKIE_CONSENT_EVENT, onAccept);
+      return () => window.removeEventListener(COOKIE_CONSENT_EVENT, onAccept);
+    },
+    () => getStoredConsent() === "accepted",
+    () => false
+  );
 
   if (!consented) return null;
 

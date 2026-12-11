@@ -8,20 +8,17 @@ import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment
 const YELLOW = "#ffd02f";
 const NAVY = "#0b1633";
 
-/** Gives metal something to reflect, using three's built-in studio room (no HDR download). */
+/** Gives glossy surfaces something to reflect, using three's built-in studio room (no HDR download). */
 function Studio() {
-  const { gl, scene } = useThree();
-  useEffect(() => {
+  const gl = useThree((s) => s.gl);
+  const env = useMemo(() => {
     const pmrem = new THREE.PMREMGenerator(gl);
-    const env = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-    scene.environment = env;
-    return () => {
-      scene.environment = null;
-      env.dispose();
-      pmrem.dispose();
-    };
-  }, [gl, scene]);
-  return null;
+    const texture = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+    pmrem.dispose();
+    return texture;
+  }, [gl]);
+  useEffect(() => () => env.dispose(), [env]);
+  return <primitive object={env} attach="environment" />;
 }
 
 /** Graduation cap built from primitives: board, skull cap, button, cord and tassel. */
@@ -85,21 +82,19 @@ function Cap() {
   );
 }
 
-/** Ring of specks orbiting the cap — the enquiries that now get caught. */
+// Ring of specks orbiting the cap — the enquiries that now get caught. Built once at module load.
+const ORBIT_COUNT = 420;
+const ORBIT = new Float32Array(ORBIT_COUNT * 3);
+for (let i = 0; i < ORBIT_COUNT; i++) {
+  const a = Math.random() * Math.PI * 2;
+  const r = 2.1 + (Math.random() - 0.5) * 0.9;
+  ORBIT[i * 3] = Math.cos(a) * r;
+  ORBIT[i * 3 + 1] = (Math.random() - 0.5) * 0.35;
+  ORBIT[i * 3 + 2] = Math.sin(a) * r;
+}
+
 function Orbit() {
   const ref = useRef<THREE.Points>(null);
-  const positions = useMemo(() => {
-    const count = 420;
-    const arr = new Float32Array(count * 3);
-    for (let i = 0; i < count; i++) {
-      const a = Math.random() * Math.PI * 2;
-      const r = 2.1 + (Math.random() - 0.5) * 0.9;
-      arr[i * 3] = Math.cos(a) * r;
-      arr[i * 3 + 1] = (Math.random() - 0.5) * 0.35;
-      arr[i * 3 + 2] = Math.sin(a) * r;
-    }
-    return arr;
-  }, []);
 
   useFrame((_, delta) => {
     ref.current!.rotation.y -= delta * 0.12;
@@ -108,7 +103,7 @@ function Orbit() {
   return (
     <points ref={ref} rotation={[0.42, 0, 0.12]}>
       <bufferGeometry>
-        <bufferAttribute attach="attributes-position" args={[positions, 3]} />
+        <bufferAttribute attach="attributes-position" args={[ORBIT, 3]} />
       </bufferGeometry>
       <pointsMaterial color="#0b1633" size={0.03} sizeAttenuation transparent opacity={0.45} depthWrite={false} />
     </points>

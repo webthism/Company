@@ -1,9 +1,9 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useEffect, useRef, useState } from "react";
+import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { button, cn } from "@/lib/utils";
+import { button, cn, useMedia } from "@/lib/utils";
 import { EASE, MaskReveal } from "@/components/ui/reveal";
 
 // WebGL is desktop-only: loaded on demand so phones never download three.js.
@@ -22,16 +22,11 @@ const CapFallback = ({ className }: { className?: string }) => (
 
 export const Hero = ({ ready }: { ready: boolean }) => {
   const ref = useRef<HTMLElement>(null);
-  const [webgl, setWebgl] = useState(false);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const opacity = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
   const y = useTransform(scrollYProgress, [0, 1], [0, 80]);
 
-  useEffect(() => {
-    const desktop = window.matchMedia("(min-width: 768px)").matches;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    setWebgl(desktop && !reduced);
-  }, []);
+  const webgl = useMedia("(min-width: 768px) and (prefers-reduced-motion: no-preference)");
 
   const fadeIn = (delay: number) => ({
     initial: { opacity: 0, y: 16 },
