@@ -8,6 +8,7 @@ import { Hero } from "@/components/hero";
 import { PainGrid, Problem } from "@/components/problem";
 import { WhatsAppDemo } from "@/components/whatsapp-demo";
 import { HowItWorks } from "@/components/how-it-works";
+import { Projects } from "@/components/projects";
 import { TestimonialSection } from "@/components/testimonials";
 import { Pricing } from "@/components/pricing";
 import { Faq } from "@/components/faq";
@@ -44,6 +45,7 @@ export default function Home() {
       <PainGrid />
       <WhatsAppDemo />
       <HowItWorks />
+      <Projects />
       <TestimonialSection />
       <Pricing />
       <Faq />

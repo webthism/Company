@@ -41,7 +41,8 @@ export const SiteFooter = () => {
               <li><Link href="#problem" className="text-ink/70 hover:text-ink transition-colors">The Problem</Link></li>
               <li><Link href="#demo" className="text-ink/70 hover:text-ink transition-colors">See It Work</Link></li>
               <li><Link href="#how" className="text-ink/70 hover:text-ink transition-colors">How It Works</Link></li>
-              <li><Link href="#pricing" className="text-ink/70 hover:text-ink transition-colors">Pricing</Link></li>
+              <li><Link href="#work" className="text-ink/70 hover:text-ink transition-colors">Our Work</Link></li>
+              <li><Link href="#pricing"className="text-ink/70 hover:text-ink transition-colors">Pricing</Link></li>
               <li><Link href="#faq" className="text-ink/70 hover:text-ink transition-colors">FAQ</Link></li>
             </ul>
           </div>
